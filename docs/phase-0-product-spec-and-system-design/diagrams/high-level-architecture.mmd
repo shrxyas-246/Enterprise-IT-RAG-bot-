@@ -1,0 +1,30 @@
+flowchart TB
+    U["Employee's browser"]
+
+    subgraph VERCEL["Vercel"]
+        UI["1. Website<br/>React chat page"]
+    end
+
+    subgraph RENDER["Render, one Docker container"]
+        API["2. API<br/>FastAPI"]
+        AG["3. Agent<br/>LangGraph"]
+        ING["4. Ingestion<br/>read, cut, embed"]
+        AUD[("5. Audit log<br/>SQLite")]
+    end
+
+    subgraph EXT["Outside services"]
+        PC[("6. Pinecone<br/>document chunks")]
+        GQ["7. Groq<br/>gpt-oss-120b"]
+        TV["8. Tavily<br/>web search"]
+    end
+
+    U --> UI
+    UI -->|"/api/chat"| API
+    UI -->|"/api/ingest, admin key"| API
+    API --> AG
+    API --> ING
+    API -->|"save question + steps"| AUD
+    AG -->|"find 4 chunks"| PC
+    AG -->|"decide, check, write"| GQ
+    AG -->|"only if evidence is weak"| TV
+    ING -->|"store chunks"| PC
