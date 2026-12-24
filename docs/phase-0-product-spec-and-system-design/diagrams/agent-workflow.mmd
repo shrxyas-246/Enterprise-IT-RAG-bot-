@@ -1,0 +1,16 @@
+flowchart TD
+    S(["Question"]) --> R{"Router<br/>company question?"}
+    R -->|"no, just chat"| DA["Direct answer"]
+    R -->|"yes"| KB["Search the documents<br/>4 chunks"]
+    KB --> GK{"Is the evidence<br/>good enough?"}
+    GK -->|"good"| AK["Answer from<br/>the documents"]
+    GK -->|"weak"| WEB["Search the web<br/>5 results"]
+    WEB --> GW{"Is the web evidence<br/>good enough?"}
+    GW -->|"good"| AW["Answer from the web,<br/>labelled as external"]
+    GW -->|"weak, first time"| RW["Rewrite the question"]
+    RW --> KB
+    GW -->|"weak again"| INS["Say: I couldn't find it,<br/>please raise a ticket"]
+    DA --> E(["Done"])
+    AK --> E
+    AW --> E
+    INS --> E

@@ -1,0 +1,6 @@
+flowchart LR
+    DEV["Push to main<br/>on GitHub"] -->|"rebuilds"| V["Vercel<br/>website"]
+    DEV -->|"rebuilds"| R["Render<br/>backend in Docker"]
+    U["Visitor"] --> V
+    V -->|"passes /api requests on"| R
+    R --> S["Pinecone, Groq,<br/>Tavily"]

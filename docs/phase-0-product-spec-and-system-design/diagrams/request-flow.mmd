@@ -1,0 +1,23 @@
+sequenceDiagram
+    autonumber
+    actor E as Employee
+    participant UI as Website
+    participant API as API
+    participant AG as Agent
+    participant LLM as Groq
+    participant PC as Pinecone
+    E->>UI: What does VPN-408 mean?
+    UI->>API: POST /api/chat
+    API->>AG: ask(question)
+    AG->>LLM: Company question or just chat?
+    LLM-->>AG: Company question
+    AG->>PC: Find the 4 closest chunks
+    PC-->>AG: 4 chunks from the VPN guide
+    AG->>LLM: Is this enough to answer?
+    LLM-->>AG: Good
+    AG->>LLM: Answer using ONLY these chunks
+    LLM-->>AG: MFA timeout, approve within 60 seconds
+    AG-->>API: Answer, sources, steps
+    API->>API: Save to the audit log
+    API-->>UI: Response
+    UI-->>E: Answer with a "Private KB" badge

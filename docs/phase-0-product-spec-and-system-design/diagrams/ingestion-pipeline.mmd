@@ -1,0 +1,5 @@
+flowchart LR
+    F["File<br/>PDF, DOCX, TXT, MD"] --> R["1. Read<br/>get the text out"]
+    R --> C["2. Cut<br/>pieces of up to<br/>1,000 characters"]
+    C --> E["3. Embed<br/>each piece becomes<br/>384 numbers"]
+    E --> P[("4. Store<br/>Pinecone")]
